@@ -1,0 +1,32 @@
+# Overlay for the AWS dev host:  docker compose -f docker-compose.yml -f infra/aws/docker-compose.aws.yml up -d --build
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      SITE_ADDRESSES: ${SITE_ADDRESSES:?set SITE_ADDRESSES, e.g. dev.medbench.in}
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL for Let's Encrypt notices}
+    volumes:
+      - ./infra/aws/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [frontend]
+  frontend:
+    ports: !reset []
+    restart: unless-stopped
+  api:
+    ports: !reset []
+    restart: unless-stopped
+  minio:
+    ports: !reset []
+    restart: unless-stopped
+  gdm-service:
+    restart: unless-stopped
+  postgres:
+    restart: unless-stopped
+  redis:
+    restart: unless-stopped
+volumes:
+  caddy_data:
+  caddy_config:

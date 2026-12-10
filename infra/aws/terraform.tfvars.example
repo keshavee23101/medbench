@@ -1,0 +1,7 @@
+region             = "ap-south-1"
+env                = "dev"
+domain             = "medbench.in"
+hostnames          = ["dev"]          # add "" for the apex medbench.in and "www" when going live
+create_hosted_zone = true             # false if medbench.in already has a Route 53 zone
+manage_dns         = true             # false if DNS stays at the registrar
+instance_type      = "t3.small"

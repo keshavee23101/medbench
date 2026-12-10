@@ -1,0 +1,12 @@
+{
+  "age_years": 40,
+  "ethnicity": 0,
+  "diabetes_mellitus_preexisting": 0,
+  "mean_diastolic_bp": 82.9,
+  "mean_systolic_bp": 134.1,
+  "central_armellini_fat_mm": 40.9,
+  "current_gestational_age_weeks": 17,
+  "pregnancies_number": 1,
+  "first_fasting_glucose_mgdl": 84.2,
+  "bmi_pregestational_kgm2": 29.75
+}
