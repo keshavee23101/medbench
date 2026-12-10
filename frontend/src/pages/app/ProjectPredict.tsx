@@ -17,7 +17,8 @@ export function ProjectPredict() {
   return (
     <div>
       <Link to={`/app/projects/${id}`} className="text-sm text-slate-500 hover:text-ink">← {proj.data?.name}</Link>
-      <h1 className="mt-1 mb-6 text-2xl font-bold">{md.data.title}</h1>
+      <h1 className="mt-1 text-2xl font-bold">{md.data.title}</h1>
+      <p className="mb-6 mt-1 text-slate-600">Decision support only. Research model trained on simulated data.</p>
       <GdmCalculator metadata={md.data} predict={(p) => api<Prediction>(`/projects/${id}/predict`, { method: "POST", json: p })} />
     </div>
   );
